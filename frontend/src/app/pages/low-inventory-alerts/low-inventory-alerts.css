@@ -1,0 +1,118 @@
+/* Main page container */
+.alerts-page {
+  width: 100%;
+  max-width: 1400px;
+}
+
+/* Page heading */
+.page-heading {
+  margin-bottom: 28px;
+}
+
+  .page-heading h1 {
+    margin: 0 0 12px;
+    font-size: 32px;
+    font-weight: bold;
+    color: #17324d;
+  }
+
+  .page-heading p {
+    margin: 0;
+    font-size: 16px;
+    color: #637381;
+  }
+
+/* Responsive table container */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Table layout with complete grid lines */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+}
+
+/* Dark blue table header */
+thead {
+  background: #17324d;
+  color: #ffffff;
+}
+
+th {
+  padding: 18px 16px;
+  font-size: 15px;
+  font-weight: bold;
+  border: 1px solid #17324d;
+}
+
+  /* Column widths */
+  th:nth-child(1) {
+    width: 9%;
+  }
+
+  th:nth-child(2) {
+    width: 51%;
+  }
+
+  th:nth-child(3),
+  th:nth-child(4) {
+    width: 20%;
+  }
+
+/* Product data cells */
+td {
+  padding: 24px 16px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #17324d;
+  border: 1px solid #d5dde3;
+  overflow-wrap: break-word;
+}
+
+/* Alternating row background colors */
+tbody tr:nth-child(odd) {
+  background: #ffffff;
+}
+
+tbody tr:nth-child(even) {
+  background: #f4f7f9;
+}
+
+/* Emphasize product IDs */
+td:first-child {
+  font-weight: bold;
+}
+
+/* Loading and empty-result messages */
+.state-message {
+  padding: 36px;
+  text-align: center;
+  font-weight: normal;
+  color: #637381;
+}
+
+/* API error message */
+.error-message {
+  padding: 36px;
+  text-align: center;
+  color: #b54745;
+}
+
+/* Low-stock warning indicator */
+.status-legend {
+  margin-top: 24px;
+}
+
+.status-label {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 20px;
+  background: #fce8e6;
+  color: #b54745;
+  font-size: 14px;
+  font-weight: bold;
+}

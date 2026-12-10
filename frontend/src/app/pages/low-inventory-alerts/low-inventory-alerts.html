@@ -1,0 +1,91 @@
+<section class="alerts-page">
+
+  <!-- Page heading based on the Lab 2 mockup -->
+  <div class="page-heading">
+    <h1>Low Inventory Alerts</h1>
+
+    <!-- Display the alert count only after a successful API request -->
+    @if (!loading() && !errorMessage()) {
+
+    <!-- Use singular or plural wording based on the alert count -->
+    <p>
+      {{ alerts().length }}
+      {{ alerts().length === 1 ? 'item needs' : 'items need' }}
+      attention • Source: WWI sample database
+    </p>
+
+    }
+  </div>
+
+  <!-- Low-inventory products table -->
+  <div class="table-container">
+
+    <table>
+
+      <!-- Column headings based on the original mockup -->
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Product name</th>
+          <th scope="col">Current stock</th>
+          <th scope="col">Reorder level</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <!-- Loading state -->
+        @if (loading()) {
+        <tr>
+          <td colspan="4" class="state-message">
+            Loading low inventory alerts...
+          </td>
+        </tr>
+        }
+
+        <!-- Error state -->
+        @else if (errorMessage()) {
+        <tr>
+          <td colspan="4" class="error-message">
+            {{ errorMessage() }}
+          </td>
+        </tr>
+        }
+
+        <!-- Empty state -->
+        @else if (alerts().length === 0) {
+        <tr>
+          <td colspan="4" class="state-message">
+            No low inventory alerts.
+          </td>
+        </tr>
+        }
+
+        <!-- Display real inventory data returned by the API -->
+        @else {
+        @for (alert of alerts(); track alert.stockItemId) {
+        <tr>
+          <td>{{ alert.stockItemId }}</td>
+          <td>{{ alert.stockItemName }}</td>
+          <td>{{ alert.quantityOnHand }}</td>
+          <td>{{ alert.reorderLevel }}</td>
+        </tr>
+        }
+        }
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <!-- Low-stock status indicator -->
+  @if (!loading() && !errorMessage() && alerts().length > 0) {
+  <div class="status-legend">
+    <span class="status-label">
+      Below reorder level
+    </span>
+  </div>
+  }
+
+</section>

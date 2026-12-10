@@ -1,4 +1,6 @@
-﻿using WWI.WebAPI.Data;
+﻿using Microsoft.EntityFrameworkCore;
+using WWI.WebAPI.Data;
+using WWI.WebAPI.Models;
 using WWI.WebAPI.Repositories.Interfaces;
 
 namespace WWI.WebAPI.Repositories
@@ -14,10 +16,25 @@ namespace WWI.WebAPI.Repositories
         private readonly WideWorldContext _context;
         private readonly ILogger<StockItemRepository> _logger;
 
-        public StockItemRepository(WideWorldContext context, ILogger<StockItemRepository> logger)
+        public StockItemRepository(
+            WideWorldContext context,
+            ILogger<StockItemRepository> logger)
         {
             _context = context;
             _logger = logger;
+        }
+
+        // Retrieves products below their reorder levels.
+        public async Task<List<StockItem>> GetLowInventoryItemsAsync()
+        {
+            return await _context.StockItems
+                .AsNoTracking()
+                .Include(item => item.StockItemHolding)
+                .Where(item => item.StockItemHolding != null
+                    && item.StockItemHolding.QuantityOnHand
+                    < item.StockItemHolding.ReorderLevel)
+                .OrderBy(item => item.StockItemId)
+                .ToListAsync();
         }
     }
 }

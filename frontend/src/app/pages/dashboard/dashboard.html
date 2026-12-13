@@ -1,0 +1,74 @@
+<!-- Inventory Dashboard page -->
+<section class="dashboard">
+
+  <!-- Page heading based on the Lab 2 mockup -->
+  <div class="page-heading">
+    <h1>Inventory overview</h1>
+    <p>Review current stock exceptions.</p>
+  </div>
+
+  <!-- Low-stock summary card -->
+  <div class="summary-card">
+
+    <span class="card-label">LOW-STOCK ITEMS</span>
+
+    <!-- Loading state -->
+    @if (loading()) {
+    <div class="summary-content">
+      <span class="stock-count">—</span>
+      <p>Loading inventory summary...</p>
+    </div>
+    }
+
+    <!-- Error state -->
+    @else if (errorMessage()) {
+    <div class="summary-content">
+      <span class="stock-count">—</span>
+      <p>{{ errorMessage() }}</p>
+    </div>
+    }
+
+    <!-- Display the actual number of low-stock products -->
+    @else {
+    <div class="summary-content">
+
+      <span class="stock-count">
+        {{ lowStockCount() }}
+      </span>
+
+      <!-- Use singular or plural wording based on the count -->
+      <p>
+        {{ lowStockCount() === 1 ? 'item' : 'items' }}
+        below reorder level
+      </p>
+
+    </div>
+    }
+
+  </div>
+
+  <!-- Navigation card for User Story 1 -->
+  <div class="feature-card">
+
+    <h2>Low Inventory Alerts</h2>
+
+    <p>View current stock vs. reorder level</p>
+
+    <a class="open-button"
+       routerLink="/low-inventory-alerts">
+      OPEN ALERTS →
+    </a>
+
+  </div>
+
+  <!-- Display the data source after a successful API request -->
+  @if (!loading() && !errorMessage()) {
+  <p class="data-note">
+    This summary uses the {{ lowStockCount() }}
+    below-threshold
+    {{ lowStockCount() === 1 ? 'item' : 'items' }}
+    returned by the WWI query.
+  </p>
+  }
+
+</section>

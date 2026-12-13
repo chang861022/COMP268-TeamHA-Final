@@ -1,0 +1,89 @@
+/* Main application layout */
+:host {
+  display: block;
+  font-family: Arial, sans-serif;
+  color: #17324d;
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+/* Sidebar navigation based on the Lab 2 mockup */
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  padding: 28px 18px;
+  background: #17324d;
+  color: #ffffff;
+}
+
+/* Application branding */
+.brand {
+  margin: 0 12px 36px;
+}
+
+  .brand h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: bold;
+  }
+
+  .brand p {
+    margin: 6px 0 0;
+    color: #c4d5e3;
+    font-size: 15px;
+  }
+
+/* Sidebar navigation links */
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+  .sidebar nav a {
+    display: block;
+    padding: 13px 18px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    border-radius: 10px;
+  }
+
+    /* Highlight the currently selected page */
+    .sidebar nav a.active {
+      background: #2b4c68;
+      font-weight: bold;
+    }
+
+    /* Navigation hover effect */
+    .sidebar nav a:hover {
+      background: #2b4c68;
+    }
+
+/* Main content area */
+.main-area {
+  flex: 1;
+  min-width: 0;
+  background: #ffffff;
+}
+
+/* Shared page header */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 32px 0;
+  background: #ffffff;
+  color: #637381;
+  font-size: 16px;
+}
+
+/* Routed page content */
+.page-content {
+  padding: 24px 32px 40px;
+}

@@ -1,0 +1,111 @@
+/* Main Dashboard container */
+.dashboard {
+  width: 100%;
+  max-width: 1400px;
+}
+
+/* Page heading */
+.page-heading {
+  margin-bottom: 26px;
+}
+
+  .page-heading h1 {
+    margin: 0 0 8px;
+    font-size: 32px;
+    font-weight: bold;
+    color: #17324d;
+  }
+
+  .page-heading p {
+    margin: 0;
+    font-size: 16px;
+    color: #637381;
+  }
+
+/* Shared card dimensions */
+.summary-card,
+.feature-card {
+  width: 100%;
+  max-width: 620px;
+  border: 1px solid #ccd8e2;
+  border-radius: 14px;
+  padding: 22px 24px;
+}
+
+/* Light blue summary card from the Lab 2 mockup */
+.summary-card {
+  background: #e7f0f5;
+  margin-bottom: 28px;
+}
+
+/* Summary card heading */
+.card-label {
+  display: block;
+  font-size: 15px;
+  font-weight: bold;
+  color: #236e95;
+  margin-bottom: 12px;
+}
+
+/* Align the stock count and description horizontally */
+.summary-content {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+/* Dynamic low-stock count */
+.stock-count {
+  font-size: 40px;
+  font-weight: bold;
+  color: #17324d;
+}
+
+/* Summary description */
+.summary-content p {
+  margin: 0;
+  font-size: 17px;
+  color: #637381;
+}
+
+/* Low Inventory Alerts navigation card */
+.feature-card {
+  background: #ffffff;
+}
+
+  .feature-card h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    color: #17324d;
+  }
+
+  .feature-card p {
+    margin: 0 0 12px;
+    font-size: 16px;
+    color: #637381;
+  }
+
+/* Light blue rounded navigation button */
+.open-button {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 20px;
+  background: #e7f0f5;
+  color: #236e95;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+  /* Navigation button hover effect */
+  .open-button:hover {
+    background: #d2e5f0;
+  }
+
+/* Database source note */
+.data-note {
+  margin-top: 46px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #637381;
+}
